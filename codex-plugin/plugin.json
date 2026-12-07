@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "learning-compass",
+  "version": "0.2.1",
+  "description": "A guided-learning workflow with adaptive lessons, concept roadmaps, recall practice, and cumulative Markdown notes.",
+  "author": { "name": "Huang" },
+  "homepage": "https://github.com/HuangXinzhe/learning-compass",
+  "repository": "https://github.com/HuangXinzhe/learning-compass",
+  "license": "MIT",
+  "keywords": ["learning", "education", "roadmap", "study notes"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Learning Compass",
+        "shortDescription": "Visual learning roadmaps",
+        "longDescription": "Map an unfamiliar subject, learn one useful concept at a time, check understanding with recall or practice, and keep concise cumulative Markdown notes. Learning paths adapt to the learner's goals and prior knowledge.",
+        "developerName": "Huang",
+        "category": "Education & Research",
+        "capabilities": ["Interactive"],
+        "defaultPrompt": [
+          "Guide me through learning a topic. Start with a roadmap, adapt each lesson, and keep concise notes.",
+          "Continue my learning plan from your notes and suggest the next step."
+        ],
+        "websiteURL": "https://github.com/HuangXinzhe/learning-compass",
+        "supportURL": "https://github.com/HuangXinzhe/learning-compass/issues",
+        "privacyPolicyURL": "https://github.com/HuangXinzhe/learning-compass/blob/master/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/HuangXinzhe/learning-compass/blob/master/TERMS.md",
+        "logo": "./assets/learning-compass.svg",
+        "composerIcon": "./assets/learning-compass.svg",
+        "brandColor": "#1D6874",
+        "brandColorDark": "#88DED0"
+      }
+    }
+  }
+}
