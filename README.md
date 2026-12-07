@@ -19,7 +19,7 @@ mkdir -p ~/.codex/skills/learning-compass
 git clone https://github.com/HuangXinzhe/learning-compass.git ~/.codex/skills/learning-compass
 ~~~
 
-如果目标目录已经存在，请更新已有副本，不要重复克隆覆盖。只对单个项目生效时，把技能放在项目的 .agents/skills/learning-compass/ 下。重新开始一个 Codex 会话以加载更新。
+如果目标目录已经存在，请更新已有副本，不要重复克隆覆盖。只对单个项目生效时，把技能放在项目的 [.agents/skills/learning-compass/](.agents/skills/learning-compass/) 下。重新开始一个 Codex 会话以加载更新。
 
 ### Claude Code
 
@@ -40,11 +40,9 @@ git clone https://github.com/HuangXinzhe/learning-compass.git ~/.claude/skills/l
 
 ## Codex / ChatGPT 插件包与「+」菜单
 
-仓库还提供 [Learning Compass 插件包 v0.2.0](learning-compass-plugin-0.2.0.zip)，包含定制的指南针与书本图标，以及青绿色品牌色。
+仓库提供 [Learning Compass 插件包 v0.2.1](learning-compass-plugin-0.2.1.zip)，包含定制的指南针与书本图标，以及青绿色品牌色。插件 ZIP 可直接下载后从 Codex 或 ChatGPT 的插件导入入口安装。
 
-要区分两种安装方式：把仓库安装为 Skill 会让 Agent 获得学习流程，但**不会自动把插件注册到「+」菜单**。菜单由 OpenAI 插件目录管理。当前创建者账号中的云端插件是私有的；其他用户要从 Codex 或 ChatGPT 的共享目录找到并安装它，还需要经过目录提交、审核和发布。目前公开目录尚未上线该插件。
-
-在支持插件的 Codex 任务视图中，可通过 **Sources → Use plugins** 选择已安装插件。不同产品界面、套餐和工作区设置可能影响插件是否可用。在公开目录上线前，其他用户可以先按上面的说明安装通用 Skill。
+把仓库安装为 Skill 会让 Agent 获得学习流程，但不会自动注册插件菜单。你的个人云端插件已安装到创建者账号；要让其他人能在共享的「+」菜单中搜索到它，还需要提交并通过 OpenAI 插件目录审核。目前公开目录 listing 尚未发布。在支持插件的 Codex 任务视图中，可从 **Sources → Use plugins** 选择已安装的插件；不同产品界面、套餐和工作区设置可能影响插件是否可用。
 
 ## 使用示例
 
@@ -57,13 +55,13 @@ git clone https://github.com/HuangXinzhe/learning-compass.git ~/.claude/skills/l
 
 ## 文件与许可
 
-- SKILL.md：学习流程和 Agent 指令
-- note-template.md：累积式学习笔记模板
-- learning-compass-plugin-0.2.0.zip：OpenAI 插件包
-- PRIVACY.md / TERMS.md：插件隐私说明和使用条款
+- `SKILL.md`：学习流程和 Agent 指令
+- `note-template.md`：累积式学习笔记模板
+- `learning-compass-plugin-0.2.1.zip`：带品牌图标和颜色的 OpenAI 插件包
+- `PRIVACY.md` / `TERMS.md`：插件隐私说明和使用条款
 
 本项目采用 MIT License，可免费使用、修改和分发，详见 [LICENSE](LICENSE)。
 
 ## English summary
 
-Learning Compass maps an unfamiliar subject, teaches one useful idea at a time, checks understanding with recall or practice, and keeps concise cumulative Markdown notes. Install the portable skill in ~/.codex/skills/learning-compass for Codex or ~/.claude/skills/learning-compass for Claude Code; WorkBuddy users can import the skill folder or ZIP. Installing the repository as a skill does not register a plugin in the + menu. A public Codex/ChatGPT plugin listing needs separate review and publication, and is not live yet. See the instructions above for current installation options.
+Learning Compass maps an unfamiliar subject, teaches one useful idea at a time, checks understanding with recall or practice, and keeps concise cumulative Markdown notes. Install the portable skill in `~/.codex/skills/learning-compass` for Codex or `~/.claude/skills/learning-compass` for Claude Code; WorkBuddy users can import the skill folder or ZIP. The plugin bundle includes a custom icon and teal branding. Installing the repository as a skill does not register the plugin in the + menu. A public Codex/ChatGPT plugin listing requires separate review and publication.
