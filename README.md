@@ -1,84 +1,69 @@
-# Learning Compass
+# Learning Compass — 学习罗盘
 
-**Learning Compass** 是一个基于开放 Agent Skills 格式的学习技能。告诉 AI 你想学什么，它会先帮你看清知识版图，再陪你按自己的目标和基础逐步学习，并把值得留下的内容整理进 Markdown 笔记。
+Learning Compass 是一个开放格式的 Agent Skill，帮助你建立陌生领域的知识地图，按适合自己的顺序逐步学习，并把重要内容整理成可持续更新的 Markdown 笔记。
 
 ## 它能做什么
 
-- **先看全貌：** 为一个陌生领域生成简洁的学习路线图，说明核心主题、先修关系和可选分支。
-- **找到下一步：** 根据你的目标、基础和进度安排内容；每次聚焦一个小主题，允许随时跳转或调整路线。
-- **边学边检验：** 用短问题、例子或小练习检查理解，并根据你的回答调整讲解。
-- **留下可复用笔记：** 把关键概念、进度、未解决问题和下一步持续记入 Markdown；也可以按你的要求原样添加个人笔记。
-- **兼容多种 Agent：** 核心文件遵循开放的 `SKILL.md` 格式，可安装到 Codex、Claude Code、WorkBuddy 等支持 Agent Skills 的环境。
+- **先看全貌：** 生成简洁的知识路线图，标出核心主题、先修关系和可选分支。
+- **知道下一步：** 根据你的目标、基础和进度安排内容；可以跳过、暂停或随时调整路线。
+- **边学边检验：** 每次聚焦一个概念，通过回忆题、例子或小练习检查理解，并据此调整讲解。
+- **留下可复习笔记：** 持续记录关键概念、学习进度、未解决的问题和下一步，也会保留你要求加入的个人内容。
+- **跨 Agent 使用：** 核心遵循开放的 SKILL.md 格式，不依赖某个模型或专有 API。
 
-## 安装
+## 安装通用 Skill
 
 ### Codex
 
-用户级安装（对自己的项目生效）：
+~~~bash
+mkdir -p ~/.codex/skills/learning-compass
+git clone https://github.com/HuangXinzhe/learning-compass.git ~/.codex/skills/learning-compass
+~~~
 
-```bash
-mkdir -p ~/.agents/skills/learning-compass
-git clone https://github.com/HuangXinzhe/learning-compass.git ~/.agents/skills/learning-compass
-```
-
-如果目标目录已存在，先选择另一个目录，或更新已有克隆，不要重复克隆到同一路径。项目级安装时，把路径改为项目内的 `.agents/skills/learning-compass`。重新开始一个 Codex 会话以加载技能。
+如果目标目录已经存在，请更新已有副本，不要重复克隆覆盖。只对单个项目生效时，把技能放在项目的 .agents/skills/learning-compass/ 下。重新开始一个 Codex 会话以加载更新。
 
 ### Claude Code
 
-用户级安装：
-
-```bash
+~~~bash
 mkdir -p ~/.claude/skills/learning-compass
 git clone https://github.com/HuangXinzhe/learning-compass.git ~/.claude/skills/learning-compass
-```
+~~~
 
-项目级安装时，把路径改为仓库中的 `.claude/skills/learning-compass`。安装后在 Claude Code 中运行 `/skills` 查看，或输入 `/learning-compass` 显式调用。
+只对单个项目生效时，使用项目内的 .claude/skills/learning-compass/。安装后运行 /skills 查看，或直接调用 /learning-compass。
 
-### WorkBuddy
+### WorkBuddy / CodeBuddy
 
-在 WorkBuddy 的「技能」管理/导入界面上传本仓库的 ZIP 包，或导入包含 `SKILL.md` 的技能文件夹。若你的 WorkBuddy / CodeBuddy 环境启用项目级技能目录，也可以把本仓库克隆到项目中的 `.codebuddy/skills/learning-compass`。导入后在技能列表启用，或直接说“用 Learning Compass 帮我学……”。具体菜单名称会随版本和部署方式变化。
+在产品的「技能」管理或导入界面导入本仓库文件夹或 ZIP，确保导入的技能根目录里有 SKILL.md。若当前部署支持项目级技能目录，也可使用 .codebuddy/skills/learning-compass/。具体入口名称会随版本变化。
 
-### 其他 Agent Skills 兼容工具
+### 其他兼容 Agent Skills 的工具
 
-把本仓库克隆或下载到该工具的技能目录，并确保 `SKILL.md` 位于技能目录的根部。查阅对应工具文档，确认它支持开放的 Agent Skills 格式及其技能目录；必要时重新加载会话。
+将本仓库克隆或复制到该工具的技能目录，并确保 SKILL.md 位于技能目录根部，然后按产品说明重新加载。Windows 用户可以在对应 Agent 的用户级技能目录创建 learning-compass 文件夹并复制仓库文件。
 
-> 以上命令用于 macOS/Linux shell。Windows 用户可在对应 Agent 的用户级技能目录下创建 `learning-compass` 文件夹，再将本仓库文件复制进去。不同产品的发现路径和导入入口不同，但技能内容保持相同。
+## Codex / ChatGPT 插件包与「+」菜单
 
-## 使用
+仓库还提供 [Learning Compass 插件包 v0.2.0](learning-compass-plugin-0.2.0.zip)，包含定制的指南针与书本图标，以及青绿色品牌色。
 
-安装后可以直接说：
+要区分两种安装方式：把仓库安装为 Skill 会让 Agent 获得学习流程，但**不会自动把插件注册到「+」菜单**。菜单由 OpenAI 插件目录管理。当前创建者账号中的云端插件是私有的；其他用户要从 Codex 或 ChatGPT 的共享目录找到并安装它，还需要经过目录提交、审核和发布。目前公开目录尚未上线该插件。
 
-- “我想系统了解机器学习，但数学基础一般，帮我规划并从第一步开始。”
-- “用 Learning Compass 带我入门宏观经济学，每次学一点，最后留一份 Markdown 笔记。”
-- “继续上次的统计学学习，先根据笔记检查进度。”
-- “把刚才关于过拟合的总结和我补充的这个例子记进笔记：……”
+在支持插件的 Codex 任务视图中，可通过 **Sources → Use plugins** 选择已安装插件。不同产品界面、套餐和工作区设置可能影响插件是否可用。在公开目录上线前，其他用户可以先按上面的说明安装通用 Skill。
 
-默认情况下，支持文件操作的 Agent 会将笔记放在当前项目的 `learning-notes/` 目录；你可以指定其他路径。无法访问文件时，技能会给出可复制到笔记中的 Markdown 内容，并如实说明没有写入文件。
+## 使用示例
 
-## 文件结构
+- “我想从零开始了解机器学习，数学基础一般。请先画一张学习路线图，再从第一步带我学。”
+- “用 Learning Compass 带我入门宏观经济学，每次讲一点，并持续整理 Markdown 笔记。”
+- “根据我的统计学笔记继续学习，先帮我回顾进度，再建议下一步。”
+- “把你刚才对过拟合的简短总结和我补充的这个例子都记进笔记：……”
 
-```text
-learning-compass/
-├── SKILL.md
-├── README.md
-├── LICENSE
-└── note-template.md
-```
+有文件读写能力时，默认把笔记放在当前项目的 learning-notes/<主题>.md。你可以指定其他路径。没有文件写入能力时，Skill 会提供可直接复制的 Markdown，并说明没有实际写入文件。
 
-## 兼容性说明
+## 文件与许可
 
-本技能采用通用 `SKILL.md` 核心，不依赖特定模型、联网搜索或某个 Agent 的专用 API。路线图优先使用 Mermaid；客户端不能渲染时，会改用文本大纲。实际写入笔记取决于宿主 Agent 是否提供当前工作区的文件读写能力。
+- SKILL.md：学习流程和 Agent 指令
+- note-template.md：累积式学习笔记模板
+- learning-compass-plugin-0.2.0.zip：OpenAI 插件包
+- PRIVACY.md / TERMS.md：插件隐私说明和使用条款
 
-## License
+本项目采用 MIT License，可免费使用、修改和分发，详见 [LICENSE](LICENSE)。
 
-[MIT](LICENSE)。可以免费使用、复制、修改和分发。
+## English summary
 
----
-
-## English
-
-**Learning Compass** is an open-format Agent Skill for learning unfamiliar subjects. It creates a compact concept roadmap, teaches one useful step at a time, checks understanding with recall or practice, and maintains concise Markdown notes—including learner-provided additions.
-
-Install it by cloning this repository into your agent's skill folder. Common paths are `~/.agents/skills/learning-compass` for Codex, `~/.claude/skills/learning-compass` for Claude Code, and a folder import or `.codebuddy/skills/learning-compass` for supported WorkBuddy/CodeBuddy environments. See the Chinese installation steps above; paths vary by product and deployment.
-
-Try: “Use Learning Compass to help me learn machine learning from the basics. I have limited math background; make a roadmap, teach me step by step, and keep concise Markdown notes.”
+Learning Compass maps an unfamiliar subject, teaches one useful idea at a time, checks understanding with recall or practice, and keeps concise cumulative Markdown notes. Install the portable skill in ~/.codex/skills/learning-compass for Codex or ~/.claude/skills/learning-compass for Claude Code; WorkBuddy users can import the skill folder or ZIP. Installing the repository as a skill does not register a plugin in the + menu. A public Codex/ChatGPT plugin listing needs separate review and publication, and is not live yet. See the instructions above for current installation options.
