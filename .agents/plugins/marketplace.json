@@ -1,0 +1,12 @@
+{
+  "name": "learning-compass",
+  "interface": { "displayName": "Learning Compass" },
+  "plugins": [
+    {
+      "name": "learning-compass",
+      "source": { "source": "local", "path": "./codex-plugin" },
+      "policy": { "installation": "INSTALLED_BY_DEFAULT", "authentication": "ON_INSTALL" },
+      "category": "Education"
+    }
+  ]
+}
